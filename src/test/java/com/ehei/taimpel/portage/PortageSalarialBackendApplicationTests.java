@@ -9,5 +9,4 @@ class PortageSalarialBackendApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

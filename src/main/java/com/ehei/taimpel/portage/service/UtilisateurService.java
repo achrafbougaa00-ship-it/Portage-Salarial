@@ -3,9 +3,9 @@ package com.ehei.taimpel.portage.service;
 import com.ehei.taimpel.portage.model.Utilisateur;
 import com.ehei.taimpel.portage.repository.UtilisateurRepository;
 import org.springframework.stereotype.Service;
-import java.util.List;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UtilisateurService {
@@ -28,12 +28,12 @@ public class UtilisateurService {
     }
 
     // Récupérer un utilisateur par ID
-    public Utilisateur getById(Long id) {
+    public Utilisateur getById(Integer id) {
         return repository.findById(id).orElse(null);
     }
 
     // Supprimer un utilisateur par ID
-    public void delete(Long id) {
+    public void delete(Integer id) {
         repository.deleteById(id);
     }
 }

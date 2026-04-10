@@ -14,11 +14,20 @@ public class CorsConfig {
     @Bean
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowCredentials(true);
-        config.setAllowedOrigins(List.of("http://localhost:3000")); // ton frontend
-        config.setAllowedHeaders(List.of("*"));
+
+        // ✅ Autoriser ton frontend
+        config.setAllowedOrigins(List.of("http://localhost:5173"));
+
+        // ✅ Autoriser toutes les méthodes HTTP
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
+        // ✅ Autoriser tous les headers
+        config.setAllowedHeaders(List.of("*"));
+
+        // ✅ Autoriser l’envoi de cookies / credentials
+        config.setAllowCredentials(true);
+
+        // ✅ Appliquer la config à toutes les routes
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
 

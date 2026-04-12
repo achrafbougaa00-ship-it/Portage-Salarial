@@ -1,6 +1,6 @@
 package com.ehei.taimpel.portage.mapper;
 
-import com.ehei.taimpel.portage.dto.UserCreateDTO;
+import com.ehei.taimpel.portage.dto.RegisterDTO;
 import com.ehei.taimpel.portage.dto.UserResponseDTO;
 import com.ehei.taimpel.portage.dto.UserUpdateDTO;
 import com.ehei.taimpel.portage.model.User;
@@ -15,7 +15,7 @@ public interface UserMapper {
     @Mapping(target = "dateCreation", ignore = true)
     @Mapping(target = "actif", ignore = true) // géré par défaut dans l'entité
     @Mapping(target = "password", ignore = true) // encodé dans UserService
-    User toEntity(UserCreateDTO dto);
+    User toEntity(RegisterDTO dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "dateCreation", ignore = true)

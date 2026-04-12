@@ -1,6 +1,6 @@
 package com.ehei.taimpel.portage;
 
-import com.ehei.taimpel.portage.dto.UserCreateDTO;
+import com.ehei.taimpel.portage.dto.RegisterDTO;
 import com.ehei.taimpel.portage.dto.UserResponseDTO;
 import com.ehei.taimpel.portage.model.Role;
 import com.ehei.taimpel.portage.model.User;
@@ -18,21 +18,21 @@ public class UserMapperTest {
     private UserMapper mapper;
 
     @Test
-    void testToEntityFromCreateDTO() {
-        UserCreateDTO dto = new UserCreateDTO();
+    void testToEntityFromRegisterDTO() {
+        RegisterDTO dto = new RegisterDTO();
         dto.setEmail("achraf@example.com");
         dto.setPassword("1234");
         dto.setNom("Achraf");
         dto.setPrenom("Test");
         dto.setTelephone("0600000000");
-        dto.setRole(Role.USER);
 
         User user = mapper.toEntity(dto);
 
         assertThat(user).isNotNull();
         assertThat(user.getEmail()).isEqualTo("achraf@example.com");
         assertThat(user.getNom()).isEqualTo("Achraf");
-        assertThat(user.getRole()).isEqualTo(Role.USER);
+        assertThat(user.getPrenom()).isEqualTo("Test");
+        // Le rôle est défini dans AuthService, donc pas testé ici
     }
 
     @Test

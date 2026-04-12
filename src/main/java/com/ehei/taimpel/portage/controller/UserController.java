@@ -1,6 +1,6 @@
 package com.ehei.taimpel.portage.controller;
 
-import com.ehei.taimpel.portage.dto.UserCreateDTO;
+import com.ehei.taimpel.portage.dto.RegisterDTO;
 import com.ehei.taimpel.portage.dto.UserUpdateDTO;
 import com.ehei.taimpel.portage.dto.UserResponseDTO;
 import com.ehei.taimpel.portage.service.UserService;
@@ -19,9 +19,9 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Créer un utilisateur
+    // Créer un utilisateur (inscription consultant)
     @PostMapping
-    public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserCreateDTO dto) {
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody RegisterDTO dto) {
         return ResponseEntity.ok(userService.create(dto));
     }
 

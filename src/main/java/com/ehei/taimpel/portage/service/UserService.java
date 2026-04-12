@@ -1,8 +1,9 @@
 package com.ehei.taimpel.portage.service;
 
-import com.ehei.taimpel.portage.dto.UserCreateDTO;
+import com.ehei.taimpel.portage.dto.RegisterDTO;
 import com.ehei.taimpel.portage.dto.UserUpdateDTO;
 import com.ehei.taimpel.portage.dto.UserResponseDTO;
+import com.ehei.taimpel.portage.exception.EmailAlreadyExistsException;
 import com.ehei.taimpel.portage.mapper.UserMapper;
 import com.ehei.taimpel.portage.model.User;
 import com.ehei.taimpel.portage.repository.UserRepository;
@@ -25,14 +26,15 @@ public class UserService {
     }
 
     /**
-     * Créer un nouvel utilisateur
+     * Créer un nouvel utilisateur (inscription consultant)
      */
-    public UserResponseDTO create(UserCreateDTO dto) {
+    public UserResponseDTO create(RegisterDTO dto) {
         if (repository.existsByEmail(dto.getEmail())) {
-            throw new RuntimeException("Email déjà utilisé : " + dto.getEmail());
+            throw new EmailAlreadyExistsException("Email déjà utilisé : " + dto.getEmail());
         }
         User user = mapper.toEntity(dto);
         user.setPassword(encoder.encode(dto.getPassword())); // encodage BCrypt
+        user.setActif(false); // compte inactif par défaut
         return mapper.toResponse(repository.save(user));
     }
 

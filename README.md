@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # portage-salarial-backend
+=======
+# projet_pfe
+>>>>>>> 4985bb41f053a64627d89da5f781d19abdcadb07
 
 
 
@@ -15,14 +19,22 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
+<<<<<<< HEAD
 git remote add origin https://gitlab.com/achrafbougaa00/portage-salarial-backend.git
+=======
+git remote add origin https://gitlab.com/achrafbougaa00/projet_pfe.git
+>>>>>>> 4985bb41f053a64627d89da5f781d19abdcadb07
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
+<<<<<<< HEAD
 * [Set up project integrations](https://gitlab.com/achrafbougaa00/portage-salarial-backend/-/settings/integrations)
+=======
+* [Set up project integrations](https://gitlab.com/achrafbougaa00/projet_pfe/-/settings/integrations)
+>>>>>>> 4985bb41f053a64627d89da5f781d19abdcadb07
 
 ## Collaborate with your team
 
